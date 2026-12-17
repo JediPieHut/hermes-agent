@@ -1,0 +1,154 @@
+# Heart of Gold — a Hermes skin. Copy this file to $HERMES_HOME/skins/.
+# Select it in Settings → Appearance.
+name: heart-of-gold
+description: Ivory surfaces, blue controls and a midnight console
+
+colors:
+  background: '#FFF8F0'
+  ui_accent: '#1D5B9B'
+  banner_accent: '#1D5B9B'
+  banner_title: '#00437B'
+  banner_text: '#201B0E'
+  ui_text: '#201B0E'
+  banner_dim: '#424750'
+  banner_border: '#C2C6D2'
+  ui_border: '#C2C6D2'
+  ui_ok: '#006781'
+  ui_tool: '#006781'
+  ui_thinking: '#424750'
+  ui_warn: '#B02D1F'
+  ui_error: '#BA1A1A'
+  prompt: '#00437B'
+  input_rule: '#1D5B9B'
+  response_border: '#1D5B9B'
+  status_bar_bg: '#0E2233'
+  status_bar_text: '#D7F3FF'
+  status_bar_good: '#38BDF8'
+  status_bar_warn: '#F59E0B'
+  status_bar_critical: '#FFDAD6'
+  session_label: '#00437B'
+  session_border: '#C2C6D2'
+  completion_menu_bg: '#FDF3DD'
+  completion_menu_current_bg: '#F2E7D2'
+  completion_menu_meta_bg: '#F8EDD7'
+  syntax_string: '#006781'
+  syntax_number: '#880C05'
+  syntax_keyword: '#00437B'
+  syntax_comment: '#424750'
+
+customCSS: |
+  :root {
+    --hog-ivory: #fff8f0;
+    --hog-rail: #fdf3dd;
+    --hog-panel: #f8edd7;
+    --hog-bubble: #f2e7d2;
+    --hog-bezel: #ece1cc;
+    --hog-edge: #c2c6d2;
+    --hog-blue: #1d5b9b;
+    --hog-cyan: #38bdf8;
+    --hog-console: #0e2233;
+    --hog-console-ink: #d7f3ff;
+    --hog-mono: "Source Code Pro", ui-monospace, "SF Mono", Menlo, monospace;
+    --dt-card: var(--hog-rail) !important;
+    --dt-sidebar-bg: var(--hog-ivory) !important;
+    --dt-user-bubble: var(--hog-bubble) !important;
+  }
+
+  :root[data-shell='portal']:not(.dark) {
+    --portal-skin-window: var(--hog-ivory);
+    --portal-sidebar-background: var(--hog-ivory);
+    --portal-sidebar-panel-background: var(--hog-ivory);
+    --portal-page-sidebar-background: var(--hog-ivory);
+    --portal-surface-stage: var(--hog-ivory);
+    --portal-surface-stage-veil: var(--hog-ivory);
+    --portal-surface-stage-veil-conversation: var(--hog-ivory);
+    --portal-page-background: var(--hog-ivory);
+    --portal-surface-card: var(--hog-panel);
+    --portal-settings-card: var(--hog-panel);
+    --portal-welcome-card: #fff;
+    --portal-conversation-fill: var(--hog-bubble);
+    --portal-surface-brand: var(--hog-blue);
+    --portal-text-on-brand: #fff;
+    --portal-surface-brand-selected: #dce8f8;
+    --portal-status-chip-fill: var(--hog-panel);
+  }
+
+  /* Sidebar-only Window Glass exposes the macOS backing colour on the left. */
+  :root[data-shell='portal']:not(.dark)[data-hermes-glass] body {
+    background: var(--hog-ivory);
+  }
+  :root[data-shell='portal']:not(.dark) :is([data-slot='global-nav'], [data-zone-pane='sessions'] .portal-sidebar) {
+    background: var(--hog-ivory);
+  }
+
+  /* Quality Router ships a light label for a dark surface. Keep its mode dot
+     and menu, but give the trigger an opaque, readable console-style fill. */
+  :root button[aria-haspopup='dialog'][aria-label^='Model routing for this chat:'] {
+    color: var(--hog-console-ink) !important;
+    background: var(--hog-console) !important;
+    border-color: var(--hog-blue) !important;
+  }
+  :root button[aria-haspopup='dialog'][aria-label^='Model routing for this chat:'] > span:last-child {
+    color: var(--hog-console-ink) !important;
+  }
+  :root button[aria-haspopup='dialog'][aria-label^='Model routing for this chat:']:hover,
+  :root button[aria-haspopup='dialog'][aria-label^='Model routing for this chat:'][aria-expanded='true'] {
+    background: #19374e !important;
+  }
+  :root button[aria-haspopup='dialog'][aria-label^='Model routing for this chat:']:focus-visible {
+    outline: 2px solid var(--hog-blue);
+    outline-offset: 2px;
+  }
+
+  /* Bezelled reply panels; don't wrap tool cards or other message controls. */
+  :root [data-slot='aui_assistant-message-content'] .aui-md {
+    --foreground: var(--hog-console-ink);
+    --muted-foreground: #a4c9df;
+    --border: #456478;
+    --primary: var(--hog-cyan);
+    --ui-base: var(--hog-console-ink);
+    --ui-text-primary: var(--hog-console-ink);
+    --ui-text-secondary: #a4c9df;
+    --ui-stroke-primary: #76a3bf;
+    --ui-inline-code-background: #19374e;
+    --ui-inline-code-foreground: var(--hog-console-ink);
+    --portal-text-primary: var(--hog-console-ink);
+    --portal-text-secondary: #a4c9df;
+    --portal-stroke-hairline: #456478;
+    --portal-surface-brand: var(--hog-cyan);
+    color: var(--hog-console-ink);
+    background: var(--hog-console);
+    border: 2px solid var(--hog-bezel);
+    border-radius: 16px;
+    padding: 12px 16px;
+  }
+  :root [data-slot='aui_assistant-message-content'] .aui-md a:not([role='button']),
+  :root[data-shell='portal'] [data-slot='aui_assistant-message-content'] .aui-md li::marker {
+    color: var(--hog-cyan);
+  }
+
+  :root[data-shell='portal']:not(.dark) [data-portal-composer] [data-slot='composer-surface'] {
+    background: #fff;
+    border-radius: 20px;
+    border-color: var(--hog-edge);
+  }
+  :root[data-shell='portal']:not(.dark) [data-portal-composer] [data-slot='composer-surface']:focus-within {
+    border-color: var(--hog-blue);
+  }
+
+  :root[data-shell='portal'] [data-portal-composer] [data-slot='portal-voice-strip'] {
+    --portal-text-secondary: var(--hog-console-ink);
+    --portal-raw-voice-halo: var(--hog-cyan);
+    background: var(--hog-console);
+    border-radius: 12px;
+    color: var(--hog-console-ink);
+  }
+  :root[data-shell='portal'] [data-portal-composer] .portal-voice-status {
+    font-family: var(--hog-mono);
+    color: var(--hog-console-ink);
+  }
+
+  :root[data-shell='portal'] [data-slot='portal-status-bar-chip'] {
+    font-family: var(--hog-mono);
+    font-variant-numeric: tabular-nums;
+  }
